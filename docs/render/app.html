@@ -1,42 +1,40 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1500px;height:860px;background:#0d0f14;font-family:-apple-system,"SF Pro Display","Helvetica Neue",sans-serif;color:#e9ecf2;padding:44px 56px}
-.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
-.k{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#7c8aa5;font-weight:600}
-h1{font-size:38px;letter-spacing:-.8px;margin-top:6px}
-.live{display:flex;align-items:center;gap:8px;font-size:14px;color:#9aa5b8;background:#161a22;border:1px solid #232a36;padding:8px 14px;border-radius:99px}
-.live i{width:8px;height:8px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 4px rgba(255,77,94,.18)}
-.main{display:grid;grid-template-columns:900px 1fr;gap:28px}
-.cam{position:relative;width:900px;height:675px;border-radius:22px;overflow:hidden;border:1px solid #232a36}
+body{width:1500px;height:860px;background:#fff;font-family:"IBM Plex Sans",sans-serif;color:#161b22}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid #e1e4e8}
+.wm{font-weight:600;font-size:19px}.wm span{color:#6a737d;font-weight:400;margin-left:10px;font-size:16px}
+.live{display:flex;align-items:center;gap:8px;font-size:15px;color:#444d56}
+.live i{width:9px;height:9px;border-radius:50%;background:#d73a49}
+.main{display:grid;grid-template-columns:900px 1fr;gap:44px;padding:36px 48px}
+.cam{position:relative;width:900px;height:675px;border-radius:6px;overflow:hidden;border:1px solid #d1d5da}
 .cam img{width:100%;height:100%;display:block}
-.box{position:absolute;left:300px;top:141px;width:300px;height:338px;border:3px solid #38e08c;border-radius:6px}
-.c{position:absolute;width:18px;height:18px;border-color:#38e08c;border-style:solid}
-.tag{position:absolute;left:300px;top:96px;background:#38e08c;color:#06210f;font-weight:700;font-size:18px;padding:8px 14px;border-radius:8px}
-.hud{position:absolute;left:18px;bottom:18px;display:flex;gap:10px}
-.hud span{background:rgba(13,15,20,.75);backdrop-filter:blur(6px);padding:7px 12px;border-radius:8px;font-family:"SF Mono",Menlo,monospace;font-size:13px;color:#cfd6e2}
-.side{display:flex;flex-direction:column;gap:18px}
-.card{background:#141820;border:1px solid #232a36;border-radius:20px;padding:22px}
-.row{display:flex;gap:18px;align-items:center}
-.row img{width:120px;height:120px;border-radius:10px;image-rendering:pixelated}
-.row p{font-size:14.5px;line-height:1.5;color:#9aa5b8}
-.row b{color:#e9ecf2}
-.bars{display:flex;flex-direction:column;gap:11px;margin-top:14px}
-.bar{height:24px;display:grid;grid-template-columns:82px 1fr 46px;align-items:center;gap:12px;font-size:14.5px}
-.bar .t{height:10px;background:#1e2430;border-radius:9px;overflow:hidden}
-.bar .t i{display:block;height:100%;background:#4a5568;border-radius:9px}
-.bar.top .t i{background:#38e08c}.bar.top{font-weight:700}
-.bar .v{text-align:right;color:#9aa5b8;font-variant-numeric:tabular-nums}
+.box{position:absolute;left:300px;top:141px;width:300px;height:338px;border:3px solid #0a7d55}
+.tag{position:absolute;left:300px;top:100px;background:#0a7d55;color:#fff;font-weight:600;font-size:18px;padding:8px 14px}
+.side h2{font-size:15px;font-weight:600;color:#161b22;margin-bottom:14px}
+.sec{padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid #e1e4e8}
+.row{display:flex;gap:20px;align-items:center}
+.row img{width:112px;height:112px;image-rendering:pixelated;border:1px solid #d1d5da}
+.row p{font-size:15px;line-height:1.55;color:#444d56}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:84px 1fr 48px;align-items:center;gap:14px;font-size:15px;color:#444d56}
+.bar .t{height:8px;background:#eef0f2}
+.bar .t i{display:block;height:100%;background:#9aa3ad}
+.bar.top{color:#161b22;font-weight:600}.bar.top .t i{background:#0a7d55}
+.bar .v{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:14px}
+dl div{display:flex;justify-content:space-between;font-size:15px;padding:6px 0;color:#444d56}dd{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#161b22}
 </style></head><body>
-<div class="top"><div><div class="k">Facial emotion recognition</div><h1>Real-time expression classifier</h1></div><div class="live"><i></i>Live &middot; 2 fps round trip</div></div>
+<header><div class="wm">Expression classifier<span>Facial emotion recognition</span></div><div class="live"><i></i>Live</div></header>
 <div class="main">
- <div class="cam"><img src="face.svg"><div class="box"></div><div class="tag">Happy &middot; 0.87</div>
- <div class="hud"><span>haar cascade &rarr; 1 face</span><span>CNN 7-class</span><span>socket.io</span></div></div>
+ <div class="cam"><img src="face.svg"><div class="box"></div><div class="tag">Happy 0.87</div></div>
  <div class="side">
-  <div class="card"><div class="k">What the model sees</div><div class="row" style="margin-top:14px"><img src="crop48.png"><p>The detected face is cropped, converted to <b>grayscale</b> and resized to <b>48&times;48</b>, matching the FER2013 training images.</p></div></div>
-  <div class="card"><div class="k">Softmax output</div><div class="bars" id="bars"></div></div>
+  <div class="sec"><h2>Model input</h2><div class="row"><img src="crop48.png"><p>The detected face is cropped, converted to grayscale and resized to 48&times;48 to match the FER2013 training images.</p></div></div>
+  <div class="sec"><h2>Prediction</h2><div class="bars" id="bars"></div></div>
+  <dl><div><dt>Face detector</dt><dd>Haar cascade</dd></div><div><dt>Classifier</dt><dd>CNN, 7 classes</dd></div><div><dt>Transport</dt><dd>Socket.IO</dd></div></dl>
  </div>
 </div>
 <script>
 const p=[["Happy",.87],["Neutral",.06],["Surprise",.03],["Sad",.02],["Fear",.01],["Angry",.007],["Disgust",.003]];
-document.getElementById('bars').innerHTML=p.map(([k,v],i)=>`<div class="bar ${i?'':'top'}"><span>${k}</span><span class="t"><i style="width:${Math.max(v*100,1.5)}%"></i></span><span class="v">${v.toFixed(2)}</span></div>`).join('');
+document.getElementById('bars').innerHTML=p.map(([k,v],i)=>`<div class="bar ${i?'':'top'}"><span>${k}</span><span class="t"><i style="width:${Math.max(v*100,1)}%"></i></span><span class="v">${v.toFixed(2)}</span></div>`).join('');
 </script></body></html>

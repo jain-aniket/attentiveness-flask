@@ -6,11 +6,7 @@ A browser app that reads your facial expression live from your webcam. Frames st
 
 ## Pipeline
 
-1. **Capture.** The browser grabs a webcam frame twice a second and sends it over Socket.IO as a base64 JPEG.
-2. **Detect.** OpenCV's Haar cascade finds faces in the frame.
-3. **Preprocess.** Each face is cropped, converted to grayscale and shrunk to 48×48 so it looks like the FER2013 images the model learned from.
-4. **Classify.** The CNN outputs a softmax over Angry, Disgust, Fear, Happy, Sad, Surprise and Neutral.
-5. **Stream back.** The annotated frame is pushed to that user's own MJPEG stream, so several people can use the app at once without seeing each other's video.
+The browser grabs a webcam frame twice a second and sends it to the server over Socket.IO. OpenCV's Haar cascade finds the face, which is cropped, converted to grayscale and shrunk to 48×48 so it looks like the FER2013 images the model learned from. The CNN returns a softmax over seven emotions, and the annotated frame goes back to that user's own MJPEG stream, so several people can use the app at once without seeing each other's video.
 
 ## Model
 
