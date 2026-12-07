@@ -8,7 +8,6 @@ import torch.optim as optim
 import torchvision
 import torchvision.transforms as transforms
 import time
-from IPython.display import clear_output
 
 torch.set_printoptions(linewidth=120)
 torch.set_grad_enabled(True)
@@ -48,7 +47,10 @@ class Network(nn.Module):
 
 class webopencv(object):
 	def __init__(self):
-		pass
+		# Load weights once at startup instead of on every frame.
+		self.model = Network()
+		self.model.load_state_dict(torch.load('model_state_dict.pt'))
+		self.model.eval()
 
 	def process(self, img):
 		img = np.array(img)
@@ -65,19 +67,16 @@ class webopencv(object):
 			grayFrameCroppedResizedTensorChannel = grayFrameCroppedResizedTensor.unsqueeze(dim=0).type(torch.FloatTensor)
 			grayFrameCroppedResizedTensorChannelDim = grayFrameCroppedResizedTensorChannel.unsqueeze(dim=0).type(torch.FloatTensor)
 
-			model = Network()
-			state_dict = torch.load('model_state_dict.pt')
-			model.load_state_dict(state_dict)
+			with torch.no_grad():
+				result = self.model(grayFrameCroppedResizedTensorChannelDim)
 
-			result = model(grayFrameCroppedResizedTensorChannelDim)
-
-			m = nn.Softmax()
+			m = nn.Softmax(dim=1)
 			predictions = m(result)
 			prediction = torch.argmax(predictions).item()
 			confidence = torch.max(predictions)
 			classList = ["Angry", "Disgust", "Fear", "Happy", "Sad", "Surprise", "Neutral"]
 			classification = classList[prediction]
-			cv2.putText(img, classification, (x, y-10), cv2.FONT_HERSHEY_COMPLEX, 0.9, (36,255,12), 2)
+			cv2.putText(img, f"{classification} {confidence.item():.2f}", (x, y-10), cv2.FONT_HERSHEY_COMPLEX, 0.9, (36,255,12), 2)
 
 		img = Image.fromarray(img)
 

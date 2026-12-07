@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1500px;height:860px;background:#0d0f14;font-family:-apple-system,"SF Pro Display","Helvetica Neue",sans-serif;color:#e9ecf2;padding:44px 56px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+.k{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#7c8aa5;font-weight:600}
+h1{font-size:38px;letter-spacing:-.8px;margin-top:6px}
+.live{display:flex;align-items:center;gap:8px;font-size:14px;color:#9aa5b8;background:#161a22;border:1px solid #232a36;padding:8px 14px;border-radius:99px}
+.live i{width:8px;height:8px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 4px rgba(255,77,94,.18)}
+.main{display:grid;grid-template-columns:900px 1fr;gap:28px}
+.cam{position:relative;width:900px;height:675px;border-radius:22px;overflow:hidden;border:1px solid #232a36}
+.cam img{width:100%;height:100%;display:block}
+.box{position:absolute;left:300px;top:141px;width:300px;height:338px;border:3px solid #38e08c;border-radius:6px}
+.c{position:absolute;width:18px;height:18px;border-color:#38e08c;border-style:solid}
+.tag{position:absolute;left:300px;top:96px;background:#38e08c;color:#06210f;font-weight:700;font-size:18px;padding:8px 14px;border-radius:8px}
+.hud{position:absolute;left:18px;bottom:18px;display:flex;gap:10px}
+.hud span{background:rgba(13,15,20,.75);backdrop-filter:blur(6px);padding:7px 12px;border-radius:8px;font-family:"SF Mono",Menlo,monospace;font-size:13px;color:#cfd6e2}
+.side{display:flex;flex-direction:column;gap:18px}
+.card{background:#141820;border:1px solid #232a36;border-radius:20px;padding:22px}
+.row{display:flex;gap:18px;align-items:center}
+.row img{width:120px;height:120px;border-radius:10px;image-rendering:pixelated}
+.row p{font-size:14.5px;line-height:1.5;color:#9aa5b8}
+.row b{color:#e9ecf2}
+.bars{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.bar{height:24px;display:grid;grid-template-columns:82px 1fr 46px;align-items:center;gap:12px;font-size:14.5px}
+.bar .t{height:10px;background:#1e2430;border-radius:9px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:#4a5568;border-radius:9px}
+.bar.top .t i{background:#38e08c}.bar.top{font-weight:700}
+.bar .v{text-align:right;color:#9aa5b8;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="top"><div><div class="k">Facial emotion recognition</div><h1>Real-time expression classifier</h1></div><div class="live"><i></i>Live &middot; 2 fps round trip</div></div>
+<div class="main">
+ <div class="cam"><img src="face.svg"><div class="box"></div><div class="tag">Happy &middot; 0.87</div>
+ <div class="hud"><span>haar cascade &rarr; 1 face</span><span>CNN 7-class</span><span>socket.io</span></div></div>
+ <div class="side">
+  <div class="card"><div class="k">What the model sees</div><div class="row" style="margin-top:14px"><img src="crop48.png"><p>The detected face is cropped, converted to <b>grayscale</b> and resized to <b>48&times;48</b>, matching the FER2013 training images.</p></div></div>
+  <div class="card"><div class="k">Softmax output</div><div class="bars" id="bars"></div></div>
+ </div>
+</div>
+<script>
+const p=[["Happy",.87],["Neutral",.06],["Surprise",.03],["Sad",.02],["Fear",.01],["Angry",.007],["Disgust",.003]];
+document.getElementById('bars').innerHTML=p.map(([k,v],i)=>`<div class="bar ${i?'':'top'}"><span>${k}</span><span class="t"><i style="width:${Math.max(v*100,1.5)}%"></i></span><span class="v">${v.toFixed(2)}</span></div>`).join('');
+</script></body></html>
